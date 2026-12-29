@@ -1,7 +1,7 @@
 :root{
-  --bg:#f4ecf6; --card:#fdf9fd; --ink:#473d4d; --muted:#9c8ca2;
-  --line:#e7d8ea; --brand:#8b5a91; --brand2:#b07ab6; --accent:#95549c;
-  --gold:#c7a95a; --good:#8b5a91; --bad:#c25e74; --chip:#f0e0f3;
+  --bg:#eef7f0; --card:#fbfefb; --ink:#473d4d; --muted:#9c8ca2;
+  --line:#e2ece4; --brand:#8b5a91; --brand2:#b07ab6; --accent:#95549c;
+  --gold:#c7a95a; --good:#8b5a91; --bad:#c25e74; --chip:#eaf3ec;
   --radius:14px; --shadow:0 1px 3px rgba(90,50,95,.10),0 4px 14px rgba(90,50,95,.08);
 }
 *{box-sizing:border-box; margin:0; padding:0}
@@ -28,7 +28,7 @@ body{
 .nav button.active{background:#fdf9fd; color:var(--brand); font-weight:700}
 /* ---------- 主區 ---------- */
 main{flex:1; width:100%; max-width:1080px; margin:0 auto; padding:1.2rem 1rem 3rem}
-.footer{text-align:center; color:var(--muted); font-size:.78rem; padding:1rem 1rem 1.4rem; border-top:1px solid var(--line); background:#f2e6f2}
+.footer{text-align:center; color:var(--muted); font-size:.78rem; padding:1rem 1rem 1.4rem; border-top:1px solid var(--line); background:#e5f0e8}
 h1{font-size:1.45rem; margin-bottom:.2rem}
 h2{font-size:1.15rem; margin:.4rem 0 .8rem}
 h3{font-size:1rem}
