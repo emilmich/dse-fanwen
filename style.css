@@ -80,6 +80,8 @@ h3{font-size:1rem}
 .flash-hint{position:absolute; bottom:.7rem; left:0; right:0; text-align:center; color:var(--muted); font-size:.75rem}
 mark{background:#f2d4f0; color:#6b2f68; border-radius:4px; padding:0 .15em}
 .sentence{font-size:1.5rem; line-height:1.85; color:#43334a}
+.ask{margin-top:.7rem; padding-top:.6rem; border-top:1.5px dashed #d3b8dc; color:#5f3a66; font-size:1.2rem; font-weight:600}
+.ask b{color:#8b3a90}
 .sentence .part-tag{display:block; color:var(--muted); font-size:.78rem; margin-bottom:.4rem}
 .meaning{font-size:1.4rem; font-weight:600; color:#7c3f80; line-height:1.7}
 .pos{color:var(--muted); font-size:.85rem}

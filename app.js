@@ -382,7 +382,8 @@ function renderFlash(arg){
        <div class="meaning">${esc(w.meaning)}</div>
        ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ""}
        <div class="part-tag">說出包含「${esc(w.term)}」的原文句子</div>` :
-      `<div class="sentence"><span class="part-tag">以下句子中「<b>${esc(w.term)}</b>」解作甚麼？</span>${hlTerm(w.context, w.term)}</div>`;
+      `<div class="sentence">${hlTerm(w.context, w.term)}</div>
+       <div class="ask">試解釋句中「<b>${esc(w.term)}</b>」的意思</div>`;
     const back = st.reverse ?
       `<div class="sentence">${hlTerm(w.context, w.term)}</div>` :
       `<div class="row"><b style="font-size:2rem">${esc(w.term)}</b></div>
@@ -566,8 +567,8 @@ function renderQuizSession(){
     <span>第 ${st.i+1} / ${st.total} 題・得分 <span class="score-pill">${st.score}</span></span></div>
   <div class="card">
     <div class="sub">${esc(chapterTitle(q.w.ch, q.w.part))}・${catChips(q.w)}</div>
-    <div style="font-size:1.15rem; font-weight:600; margin-bottom:.2rem">${esc(q.question)}</div>
     ${q.t !== "C" ? `<div class="sentence" style="margin-bottom:.6rem">${hlTerm(q.w.context, q.w.term)}</div>` : ""}
+    <div class="ask">${esc(q.question)}</div>
     <div id="qOpts"></div>
     <div id="qFb" style="margin-top:.8rem"></div>
   </div>
