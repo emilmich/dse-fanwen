@@ -38,9 +38,16 @@ function catChips(w){
     return "<span class='chip " + meta.cls + "'>" + esc(c) + "</span>";
   }).join("");
 }
-function hlTerm(sentence, term){
+function hlTerm(sentence, term, occ){
   if(!sentence || !term) return esc(sentence||"");
-  const idx = sentence.indexOf(term);
+  const target = occ || 1;
+  let idx = -1, from = 0;
+  for(let k = 0; k < target; k++){
+    const found = sentence.indexOf(term, from);
+    if(found < 0) break;
+    idx = found;
+    from = found + term.length;
+  }
   if(idx < 0) return esc(sentence);
   return esc(sentence.slice(0, idx)) + "<mark>" + esc(term) + "</mark>" + esc(sentence.slice(idx + term.length));
 }
@@ -174,7 +181,7 @@ function renderChapter(ch){
     <h1><span class="ch-num">${c.num}</span>${esc(c.title)}</h1>
     <button class="btn small ghost" id="backHome">← 回首頁</button>
   </div>
-  <p class="sub">${esc(c.author||"")}・${esc(c.dynasty||"")}${c.source ? "・" + esc(c.source) : ""}</p>
+  <p class="sub">${esc([c.author, c.dynasty, c.source].filter(Boolean).join("・"))}</p>
   <div class="row" style="margin-bottom:1rem">
     <button class="btn small" id="chFlash">🔤 溫這篇字卡</button>
     <button class="btn small soft" id="chQuiz">✍️ 測這篇</button>
@@ -212,9 +219,9 @@ function renderChapter(ch){
 
   // 原文（過濾標題行，標出可點擊字詞）
   const textEl = $("#chText");
-  const terms = ws.map(w => w.term);
-  const termByName = {};
-  ws.forEach(w => { termByName[w.term] = w; });
+  const terms = [...new Set(ws.map(w => w.term))];
+  const termsByName = {};
+  ws.forEach(w => { (termsByName[w.term] = termsByName[w.term] || []).push(w); });
   const isTitleLine = l => /^《.+?》(——|$)/.test(l) || l === c.title || /^【.+?】$/.test(l);
   function renderTextLine(l){
     const m = l.match(/^【(.+?)】$/);
@@ -231,19 +238,29 @@ function renderChapter(ch){
   }
   // 點擊原文中的字詞顯示釋義
   const detail = $("#termDetail");
+  const stripPunc = str => (str||"").replace(/[，。；：？！「」『』、（）《》【】—\s　]/g, "");
   textEl.querySelectorAll(".tw").forEach(el => {
     el.title = "點擊查看釋義";
     el.onclick = () => {
-      const w = termByName[el.dataset.term];
-      if(!w) return;
+      const list = termsByName[el.dataset.term];
+      if(!list || !list.length) return;
+      const lineTxt = stripPunc((el.closest(".text-line") || {}).textContent || "");
+      const ordered = list.slice().sort((a,b) => {
+        const ma = lineTxt && lineTxt.includes(stripPunc(a.context)) ? 1 : 0;
+        const mb = lineTxt && lineTxt.includes(stripPunc(b.context)) ? 1 : 0;
+        return mb - ma;
+      });
       detail.style.display = "block";
       detail.innerHTML = `
-        <div class="spread"><b style="font-size:1.2rem">${esc(w.term)}</b>
+        <div class="spread"><b style="font-size:1.2rem">${esc(el.dataset.term)}</b>
           <button class="btn small ghost" id="tdClose">✕</button></div>
-        <div style="margin:.3rem 0">${w.pos ? `<span class="chip">${esc(w.pos)}</span>` : ""}${examChip(w.id)}${catChips(w)}</div>
-        <div class="meaning" style="font-size:1rem">${esc(w.meaning)}</div>
-        ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ""}
-        <div class="sentence" style="font-size:.95rem;margin-top:.3rem">${hlTerm(w.context, w.term)}</div>`;
+        ${ordered.map((w, idx) => `
+          <div style="${idx > 0 ? "margin-top:.7rem; padding-top:.7rem; border-top:1px dashed var(--line)" : ""}">
+            <div style="margin:.3rem 0">${ordered.length > 1 ? `<span class="chip">本篇義項 ${idx+1}</span>` : ""}${w.pos ? `<span class="chip">${esc(w.pos)}</span>` : ""}${examChip(w.id)}${catChips(w)}</div>
+            <div class="meaning" style="font-size:1rem">${esc(w.meaning)}</div>
+            ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ""}
+            <div class="sentence" style="font-size:.95rem;margin-top:.3rem">${hlTerm(w.context, w.term, w.occ)}</div>
+          </div>`).join("")}`;
       $("#tdClose").onclick = () => { detail.style.display = "none"; };
     };
   });
@@ -270,7 +287,7 @@ function renderChapter(ch){
           <td><b>${esc(w.term)}</b><br>${examChip(w.id)}</td>
           <td>${esc(w.pos||"")}</td>
           <td>${esc(w.meaning)}${w.note?`<br><span class="sub">${esc(w.note)}</span>`:""}</td>
-          <td>${hlTerm(w.context, w.term)}</td>
+          <td>${hlTerm(w.context, w.term, w.occ)}</td>
           <td>${catChips(w)}</td>
         </tr>`).join("");
     if(!list.length){
@@ -382,10 +399,9 @@ function renderFlash(arg){
        <div class="meaning">${esc(w.meaning)}</div>
        ${w.note ? `<div class="sub">${esc(w.note)}</div>` : ""}
        <div class="part-tag">說出包含「${esc(w.term)}」的原文句子</div>` :
-      `<div class="sentence">${hlTerm(w.context, w.term)}</div>
-       <div class="ask">試解釋句中「<b>${esc(w.term)}</b>」的意思</div>`;
+      `<div class="sentence"><span class="part-tag">以下句子中「<b>${esc(w.term)}</b>」解作甚麼？</span>${hlTerm(w.context, w.term, w.occ)}</div>`;
     const back = st.reverse ?
-      `<div class="sentence">${hlTerm(w.context, w.term)}</div>` :
+      `<div class="sentence">${hlTerm(w.context, w.term, w.occ)}</div>` :
       `<div class="row"><b style="font-size:2rem">${esc(w.term)}</b></div>
        ${w.pos ? `<div class="pos">詞性：${esc(w.pos)}</div>` : ""}
        <div class="meaning">${esc(w.meaning)}</div>
@@ -432,7 +448,7 @@ function renderQuiz(){
   }
   app.innerHTML = `
   <h1>✍️ 選擇題測驗</h1>
-  <p class="sub">每輪 ${QUIZ_N} 題，即時對答案。</p>
+  <p class="sub">可自選 10 至 50 題，即時對答案。</p>
   <div class="card">
     <div class="row" style="margin-bottom:.8rem">
       <select id="qCh"></select>
@@ -493,12 +509,25 @@ function scoreDistractor(w, cand){
   if((cand.cats||[]).some(c => (w.cats||[]).includes(c))) s += 1;
   return s;
 }
-function pickDistractors(w, pool, n, getVal){
+function pickDistractors(w, pool, n, getVal, fallbackPool){
   const val = getVal(w);
-  const others = pool.filter(x => x.id !== w.id && getVal(x) && getVal(x) !== val);
-  const scored = others.map(x => ({x, s: scoreDistractor(w, x)}));
-  scored.sort((a,b) => b.s - a.s || (Math.random() - 0.5));
-  return scored.slice(0, n).map(o => getVal(o.x));
+  const picked = [];
+  const seen = new Set([val]);
+  function collect(src){
+    const others = (src || []).filter(x => x.id !== w.id);
+    const scored = others.map(x => ({x, s: scoreDistractor(w, x), r: Math.random()}));
+    scored.sort((a,b) => b.s - a.s || a.r - b.r);
+    for(const o of scored){
+      if(picked.length >= n) break;
+      const v = getVal(o.x);
+      if(!v || seen.has(v)) continue;
+      seen.add(v);
+      picked.push(v);
+    }
+  }
+  collect(pool);
+  if(picked.length < n && fallbackPool) collect(fallbackPool);
+  return picked;
 }
 function sortOptionsByLen(opts){
   // 按字數由少至多排列；同一字詞只留一次
@@ -512,7 +541,7 @@ function makeQA(pool, used){
   if(!cand.length) return null;
   const w = cand[Math.floor(Math.random()*cand.length)];
   used.add(w.id);
-  const opts = sortOptionsByLen([w.meaning, ...pickDistractors(w, pool, 3, x => x.meaning)]);
+  const opts = sortOptionsByLen([w.meaning, ...pickDistractors(w, pool, 3, x => x.meaning, WORDS)]);
   return {t:"A", w, question:`「${w.term}」在句中解作甚麼？`, opts, answer:w.meaning};
 }
 function makeQB(pool, used){
@@ -520,9 +549,12 @@ function makeQB(pool, used){
   if(!tj.length) return null;
   const w = tj[Math.floor(Math.random()*tj.length)];
   used.add(w.id);
-  const ben = (w.meaning.match(/通「(.+?)」/)||[])[1] || "";
+  const getBen = x => (x.meaning.match(/通「(.+?)」/)||[])[1] || "";
+  const ben = getBen(w);
+  if(!ben) return null;
   const others = pool.filter(x => (x.cats||[]).includes("通假字") && x.id !== w.id);
-  const opts = sortOptionsByLen([ben, ...pickDistractors(w, others, 3, x => (x.meaning.match(/通「(.+?)」/)||[])[1] || "")]);
+  const allTj = WORDS.filter(x => (x.cats||[]).includes("通假字"));
+  const opts = sortOptionsByLen([ben, ...pickDistractors(w, others, 3, getBen, allTj)]);
   return {t:"B", w, question:`「${w.term}」是通假字，其本字是？`, opts, answer:ben};
 }
 function makeQC(pool, used){
@@ -537,9 +569,16 @@ function makeQC(pool, used){
   const group = byTerm[term];
   const w = group[Math.floor(Math.random()*group.length)];
   group.forEach(x => used.add(x.id));
-  const others = group.filter(x => x.id !== w.id).map(x => x.context);
-  const opts = sortOptionsByLen([w.context, ...others]);
-  return {t:"C", w, question:`「${w.term}」解作「${w.meaning}」的是下列哪一句？`, opts, answer:w.context, group};
+  // 每個不同字義只取 1 個代表例句作為干擾項，排除同義句並限制最多 3 個干擾項（合共最多 4 選項）
+  const byDiffMeaning = {};
+  shuffle(group.filter(x => x.id !== w.id && x.meaning !== w.meaning && x.context !== w.context)).forEach(x => {
+    if(!byDiffMeaning[x.meaning]) byDiffMeaning[x.meaning] = x;
+  });
+  const distEntries = shuffle(Object.values(byDiffMeaning)).slice(0, 3);
+  const optOcc = {[w.context]: w.occ};
+  distEntries.forEach(x => { optOcc[x.context] = x.occ; });
+  const opts = sortOptionsByLen([w.context, ...distEntries.map(x => x.context)]);
+  return {t:"C", w, question:`「${w.term}」解作「${w.meaning}」的是下列哪一句？`, opts, answer:w.context, group, optOcc};
 }
 
 function renderQuizSession(){
@@ -567,8 +606,8 @@ function renderQuizSession(){
     <span>第 ${st.i+1} / ${st.total} 題・得分 <span class="score-pill">${st.score}</span></span></div>
   <div class="card">
     <div class="sub">${esc(chapterTitle(q.w.ch, q.w.part))}・${catChips(q.w)}</div>
-    ${q.t !== "C" ? `<div class="sentence" style="margin-bottom:.6rem">${hlTerm(q.w.context, q.w.term)}</div>` : ""}
-    <div class="ask">${esc(q.question)}</div>
+    <div style="font-size:1.15rem; font-weight:600; margin-bottom:.2rem">${esc(q.question)}</div>
+    ${q.t !== "C" ? `<div class="sentence" style="margin-bottom:.6rem">${hlTerm(q.w.context, q.w.term, q.w.occ)}</div>` : ""}
     <div id="qOpts"></div>
     <div id="qFb" style="margin-top:.8rem"></div>
   </div>
@@ -580,12 +619,12 @@ function renderQuizSession(){
   q.opts.forEach((opt, i) => {
     const b = document.createElement("button");
     b.className = "q-opt";
-    b.innerHTML = opt === q.answer && q.t === "C" ? hlTerm(opt, q.w.term) : esc(opt);
+    b.innerHTML = q.t === "C" ? hlTerm(opt, q.w.term, (q.optOcc||{})[opt]) : esc(opt);
     b.onclick = () => {
       if(answered) return;
       answered = true;
       const ok = opt === q.answer;
-      if(ok){ st.score++; markRight(q.w.id); }
+      if(ok){ st.score++; markRight(q.w.id); } else { setWordState(q.w.id, 1); }
       b.classList.add(ok ? "correct" : "wrong");
       box.querySelectorAll(".q-opt").forEach(o => {
         if(o !== b){ o.classList.add("dim"); }
@@ -595,7 +634,7 @@ function renderQuizSession(){
         fb.innerHTML = `<div class="hint">正確答案：<b>${esc(q.answer)}</b><br>
           「${esc(q.w.term)}」在此句解作「${esc(q.w.meaning)}」。${q.w.note ? "<br>" + esc(q.w.note) : ""}</div>`;
       } else if(q.t === "C"){
-        fb.innerHTML = `<div class="hint">正確句子：${hlTerm(q.answer, q.w.term)}<br>
+        fb.innerHTML = `<div class="hint">正確句子：${hlTerm(q.answer, q.w.term, q.w.occ)}<br>
           此句出自《${esc(chapterTitle(q.w.ch, q.w.part))}》，「${esc(q.w.term)}」解作「${esc(q.w.meaning)}」。</div>`;
       } else {
         fb.innerHTML = `<div style="color:var(--good); font-weight:700">✔ 答對了！</div>`;
@@ -629,6 +668,7 @@ function renderPattern(){
   $("#pList").innerHTML = PATTERNS.map(p => {
     const inv = p.type === "倒裝句";
     const exs = p.examples.filter(ex => !patternFilter.ch || ex.ch === patternFilter.ch);
+    if(!exs.length) return "";
     return `
     <details class="pattern-block" open>
       <summary>
@@ -662,11 +702,19 @@ function renderPattern(){
 
 let drill = null;
 function startPatternDrill(){
-  let items = [];
+  const bySentence = {};
   PATTERNS.forEach(p => p.examples.forEach(ex => {
     if(patternFilter.ch && ex.ch !== patternFilter.ch) return;
-    items.push({type:p.type, ex});
+    if(!bySentence[ex.sentence]){
+      bySentence[ex.sentence] = {types:[p.type], ex, analyses:[`【${p.type}】${ex.analysis}`]};
+    } else {
+      if(!bySentence[ex.sentence].types.includes(p.type)){
+        bySentence[ex.sentence].types.push(p.type);
+        bySentence[ex.sentence].analyses.push(`【${p.type}】${ex.analysis}`);
+      }
+    }
   }));
+  const items = Object.values(bySentence);
   if(!items.length){ alert("此篇章沒有句式例句。"); return; }
   drill = {items: shuffle(items), i:0, score:0};
   renderDrill();
@@ -709,16 +757,18 @@ function renderDrill(){
     b.onclick = () => {
       if(answered) return;
       answered = true;
-      const ok = t === item.type;
+      const ok = item.types.includes(t);
       if(ok) drill.score++;
       b.classList.add(ok ? "correct" : "wrong");
       box.querySelectorAll(".q-opt").forEach(o => { if(o !== b) o.classList.add("dim"); });
+      const ansLabel = item.types.join("」或「");
+      const analysisHtml = item.analyses.map(a => `<div class="ex-analysis">${esc(a)}</div>`).join("");
       $("#dFb").innerHTML = ok ?
-        `<div style="color:var(--good);font-weight:700">✔ 判斷正確！</div>
-         <div class="ex-analysis">${esc(item.ex.analysis)}</div>
+        `<div style="color:var(--good);font-weight:700">✔ 判斷正確！${item.types.length > 1 ? `（此句同時兼具「${esc(item.types.join("」、「"))}」）` : ""}</div>
+         ${analysisHtml}
          <div class="ex-trans"><b>語譯：</b>${esc(item.ex.translation)}</div>` :
-        `<div class="hint">正確答案是「${esc(item.type)}」。</div>
-         <div class="ex-analysis">${esc(item.ex.analysis)}</div>
+        `<div class="hint">正確答案是「${esc(ansLabel)}」。</div>
+         ${analysisHtml}
          <div class="ex-trans"><b>語譯：</b>${esc(item.ex.translation)}</div>`;
       $("#dNextRow").style.display = "flex";
     };
@@ -795,7 +845,7 @@ function renderDuoyi(){
         ${g.map(w => `
           <div class="ex-item">
             <span class="chip">${esc(chapterTitle(w.ch, w.part))}</span>
-            <div class="ex-sentence" style="font-size:.95rem">${hlTerm(w.context, w.term)}</div>
+            <div class="ex-sentence" style="font-size:.95rem">${hlTerm(w.context, w.term, w.occ)}</div>
             <div class="ex-trans"><b>解：</b>${esc(w.meaning)}${w.pos ? `（${esc(w.pos)}）` : ""}</div>
           </div>`).join("")}
       </div>`;

@@ -14,10 +14,9 @@ window.PATTERNS = [
     {ch:7, sentence:"師者，所以傳道、受業、解惑也。", translation:"老師是傳授道理、教授學業、解答疑難的人。", analysis:"「者……也」式判斷句。"},
     {ch:7, sentence:"道之所存，師之所存也。", translation:"道理存在的地方，就是老師存在的地方。", analysis:"只用「也」的判斷句。"},
     {ch:9, sentence:"此則岳陽樓之大觀也。", translation:"這就是岳陽樓雄偉壯麗的景象。", analysis:"以「則」加強判斷、「也」收結。"},
-    {ch:6, sentence:"此誠危急存亡之秋也。", translation:"這實在是国家危急存亡的關鍵時刻。", analysis:"以「誠」加強判斷、「也」收結。"},
+    {ch:6, sentence:"此誠危急存亡之秋也。", translation:"這實在是國家危急存亡的關鍵時刻。", analysis:"以「誠」加強判斷、「也」收結。"},
     {ch:10, sentence:"六國破滅，非兵不利，戰不善，弊在賂秦。", translation:"六國滅亡，不是因為兵器不鋒利、仗打得不好，弊病在於賄賂秦國。", analysis:"以「非」作否定判斷。"},
     {ch:10, sentence:"賂秦而力虧，破滅之道也。", translation:"賄賂秦國以致國力損耗，就是滅亡的原因。", analysis:"只用「也」的判斷句。"},
-    {ch:3, sentence:"我世世為洴澼絖。", translation:"我們世世代代都是做漂洗絲絮這門行業的。", analysis:"以「為」表判斷。"},
     {ch:1, sentence:"富與貴，是人之所欲也。", translation:"財富和顯貴，是人人都想得到的。", analysis:"「也」收結的判斷句。"},
     {ch:1, sentence:"貧與賤，是人之所惡也。", translation:"貧窮和低賤，是人人都厭惡的。", analysis:"「也」收結的判斷句。"},
     {ch:5, sentence:"和氏璧，天下所共傳寶也。", translation:"和氏璧，是天下人都公認的寶物。", analysis:"只用「也」的判斷句。"}
@@ -50,7 +49,7 @@ window.PATTERNS = [
     {ch:5, sentence:"君何以知燕王？", translation:"您憑什麼知道燕王（可信）？", analysis:"疑問代詞「何」前置。", restored:"君以何知燕王"},
     {ch:9, sentence:"微斯人，吾誰與歸！", translation:"（如果）沒有這樣的人，我與誰同歸呢！", analysis:"疑問代詞「誰」作介詞「與」的賓語而前置。", restored:"吾與誰歸"},
     {ch:1, sentence:"不敬，何以別乎？", translation:"（對父母）不恭敬，那用什麼來分別（人和犬馬）呢？", analysis:"疑問代詞「何」前置。", restored:"以何別乎"},
-    {ch:1, sentence:"君子病無能焉，不病人之不已知也。", translation:"君子憂慮自己沒有才能，不憂慮別人不了解自己。", analysis:"否定句（「不」）中代詞「己」作賓語而前置。", restored:"不知己"},
+    {ch:1, sentence:"君子病無能焉，不病人之不己知也。", translation:"君子憂慮自己沒有才能，不憂慮別人不了解自己。", analysis:"否定句（「不」）中代詞「己」作賓語而前置。", restored:"不知己"},
     {ch:7, sentence:"句讀之不知，惑之不解。", translation:"不懂得斷句，不能解答疑難。", analysis:"用「之」把賓語提前，即「不知句讀，不解惑」。", restored:"不知句讀，不解惑"},
     {ch:2, sentence:"萬鍾於我何加焉！", translation:"萬鍾的俸祿對我有什麼好處呢！", analysis:"疑問代詞「何」作動詞「加」的賓語而前置。", restored:"加何（有甚麼好處）"}
   ]
@@ -65,7 +64,6 @@ window.PATTERNS = [
     {ch:5, sentence:"計未定，求人可使報秦者，未得。", translation:"計策還沒有定下來，想找一個可以出使回覆秦國的人，還未找到。", analysis:"「者」字定語後置。", restored:"求可使報秦之人"},
     {ch:5, sentence:"秦自繆公以來二十餘君，未嘗有堅明約束者也。", translation:"秦國自繆公以來二十多位君主，沒有一個是堅守信約的。", analysis:"「者」字定語後置。", restored:"未嘗有堅明約束之君"},
     {ch:8, sentence:"以為凡是州之山水有異態者，皆我有也。", translation:"（我）以為凡是這個州形態奇特的山水，我都遊覽過了。", analysis:"「者」字定語後置。", restored:"有異態之山水"},
-    {ch:4, sentence:"非蛇蟮之穴無可寄託者。", translation:"（螃蟹）如果沒有蛇和鱔魚的洞穴，就沒有可以寄託的地方。", analysis:"「者」字定語後置。", restored:"無可寄託之穴"}
   ]
 },
 {

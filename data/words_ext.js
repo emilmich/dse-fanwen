@@ -10,7 +10,6 @@ window.WORDS_EXT.push(
 {id:"01-105", ch:1, term:"以", jp:"ji5", pos:"介詞", meaning:"用、憑", context:"生，事之以禮；死，葬之以禮，祭之以禮。", cats:["虛詞"]},
 {id:"01-106", ch:1, term:"則", jp:"zak1", pos:"連詞", meaning:"就、便", context:"君子不重則不威，學則不固。", cats:["虛詞"]},
 // ============ 02 魚我所欲也 ============
-{id:"02-101", ch:2, term:"為", jp:"wai6", pos:"介詞", meaning:"為了", context:"今為宮室之美為之。", cats:["虛詞"], note:"第一個「為」"},
 {id:"02-102", ch:2, term:"為", jp:"wai4", pos:"動詞", meaning:"做、實行", context:"使人之所惡莫甚於死者，則凡可以辟患者，何不為也？", cats:["一詞多義"]},
 {id:"02-103", ch:2, term:"是", jp:"si6", pos:"代詞", meaning:"這、這種", context:"非獨賢者有是心也。", cats:["虛詞"]},
 {id:"02-104", ch:2, term:"耳", jp:"ji5", pos:"語氣詞", meaning:"罷了", context:"人皆有之，賢者能勿喪耳。", cats:["虛詞"]},
@@ -50,7 +49,7 @@ window.WORDS_EXT.push(
 // ============ 07 師說 ============
 {id:"07-101", ch:7, term:"於", jp:"jyu1", pos:"介詞", meaning:"被", context:"不拘於時。", cats:["一詞多義"]},
 {id:"07-102", ch:7, term:"於", jp:"jyu1", pos:"介詞", meaning:"比……更", context:"是故弟子不必不如師，師不必賢於弟子。", cats:["一詞多義"]},
-{id:"07-103", ch:7, term:"於", jp:"jyu1", pos:"介詞", meaning:"向", context:"不拘於時，學於余。", cats:["一詞多義"], note:"後一個「於」"},
+{id:"07-103", ch:7, term:"於", jp:"jyu1", pos:"介詞", meaning:"向", context:"不拘於時，學於余。", cats:["一詞多義"], note:"後一個「於」", occ:2},
 {id:"07-104", ch:7, term:"乎", jp:"fu4", pos:"介詞", meaning:"在（同「於」）", context:"生乎吾前，其聞道也，固先乎吾。", cats:["一詞多義"]},
 {id:"07-105", ch:7, term:"乎", jp:"fu4", pos:"語氣詞", meaning:"嗎、呢（疑問語氣）", context:"夫庸知其年之先後生於吾乎？", cats:["一詞多義"]},
 {id:"07-106", ch:7, term:"其", jp:"kei4", pos:"副詞", meaning:"大概（推測語氣）", context:"其皆出於此乎？", cats:["一詞多義"]},

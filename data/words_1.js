@@ -47,7 +47,7 @@ window.WORDS.push(
 {id:"01-41", ch:1, term:"過", jp:"gwo3", pos:"動詞", meaning:"超過", context:"君子恥其言而過其行。", cats:["一詞多義"]},
 {id:"01-42", ch:1, term:"質", jp:"zat1", pos:"名詞", meaning:"本質、根本", context:"君子義以為質，禮以行之。", cats:["重點字詞"]},
 {id:"01-43", ch:1, term:"孫", jp:"seon6", pos:"動詞", meaning:"通「遜」，謙遜", context:"孫以出之，信以成之。", cats:["通假字"], note:"孫，通「遜」"},
-{id:"01-44", ch:1, term:"病", jp:"beng6", pos:"動詞", meaning:"擔憂、憂慮", context:"君子病無能焉，不病人之不已知也。", cats:["古今異義"]},
+{id:"01-44", ch:1, term:"病", jp:"beng6", pos:"動詞", meaning:"擔憂、憂慮", context:"君子病無能焉，不病人之不己知也。", cats:["古今異義"]},
 {id:"01-45", ch:1, term:"諸", jp:"zyu1", pos:"代詞", meaning:"之於／之乎（合音詞）", context:"君子求諸己，小人求諸人。", cats:["虛詞"]},
 
 // ============ 02 魚我所欲也 ============
@@ -102,7 +102,7 @@ window.WORDS.push(
 {id:"03-17", ch:3, term:"難", jp:"naan6", pos:"名詞", meaning:"戰亂、禍患", context:"越有難，吳王使之將。", cats:["重點字詞"]},
 {id:"03-18", ch:3, term:"將", jp:"zoeng3", pos:"動詞", meaning:"率領軍隊", context:"越有難，吳王使之將。", cats:["一詞多義"]},
 {id:"03-19", ch:3, term:"裂地", jp:"lit6 dei6", pos:"動詞", meaning:"分割土地", context:"裂地而封之。", cats:["重點字詞"]},
-{id:"03-20", ch:3, term:"慮", jp:"syu1", pos:"動詞", meaning:"通「攄」，縛繫、捆綁", context:"何不慮以為大樽而浮乎江湖。", cats:["通假字"], note:"慮，通「攄」"},
+{id:"03-20", ch:3, term:"慮", jp:"syu1", pos:"動詞", meaning:"結綴、縛繫、捆綁（古注多釋「慮」猶結綴也，或謂通「儢」／「縷」）", context:"何不慮以為大樽而浮乎江湖。", cats:["重點字詞"], note:"慮，結綴、縛繫（或謂通「儢」／「縷」）"},
 {id:"03-21", ch:3, term:"樽", jp:"zeon1", pos:"名詞", meaning:"形如酒器的浮水工具（腰舟）", context:"何不慮以為大樽而浮乎江湖。", cats:["重點字詞"]},
 {id:"03-22", ch:3, term:"蓬之心", jp:"fung4 zi1 sam1", pos:"名詞", meaning:"如蓬草般迂曲不通的心，喻見識淺陋", context:"則夫子猶有蓬之心也夫！", cats:["重點字詞"]},
 {id:"03-23", ch:3, term:"樗", jp:"syu1", pos:"名詞", meaning:"臭椿樹，木質粗劣", context:"吾有大樹，人謂之樗。", cats:["重點字詞"]},
